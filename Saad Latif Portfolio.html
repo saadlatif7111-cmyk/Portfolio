@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saad Latif — Content Marketer & SEO Copywriter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#0d0d0d;
+      --bg2:#111111;
+      --bg3:#161616;
+      --surface:#1a1a1a;
+      --surface2:#222222;
+      --border:#2a2a2a;
+      --border2:#333;
+      --ink:#f0ece4;
+      --ink2:#c8c2b8;
+      --muted:#7a7570;
+      --dim:#4a4642;
+      --gold:#c9a84c;
+      --gold2:#e8c96a;
+      --gold-dim:rgba(201,168,76,0.12);
+      --gold-border:rgba(201,168,76,0.25);
+      --red:#c0392b;
+      --shadow:rgba(0,0,0,0.4)
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.6}
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar{width:4px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5rem;background:rgba(13,13,13,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:0.02em}
+    .nav-logo span{color:var(--gold)}
+    .nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+    .nav-links a{text-decoration:none;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:400;transition:color 0.2s}
+    .nav-links a:hover{color:var(--gold)}
+    .nav-hire{background:var(--gold);color:var(--bg)!important;padding:0.55rem 1.4rem;border-radius:1px;font-weight:600!important;transition:background 0.2s!important}
+    .nav-hire:hover{background:var(--gold2)!important;color:var(--bg)!important}
+
+    /* HERO */
+    #hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 0.8fr;align-items:center;padding:0 5rem;gap:4rem;position:relative;overflow:hidden}
+    #hero::before{content:'';position:absolute;top:-200px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%);pointer-events:none}
+    #hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--border),transparent)}
+    .hero-left{padding-top:5rem;animation:fadeUp 0.9s ease both}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.7rem;background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:2px;padding:0.4rem 1rem;margin-bottom:2rem}
+    .hero-badge-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+    .hero-badge-text{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+    h1{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,5.5vw,5.8rem);font-weight:900;line-height:1.0;margin-bottom:1.6rem;color:var(--ink)}
+    h1 em{font-style:italic;color:var(--gold)}
+    .hero-desc{font-size:1.05rem;line-height:1.9;color:var(--ink2);max-width:46ch;margin-bottom:1.6rem;font-weight:300}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2.5rem}
+    .hero-tag{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border2);padding:0.3rem 0.8rem;border-radius:1px}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+    .btn-primary{display:inline-flex;align-items:center;gap:0.6rem;background:var(--gold);color:var(--bg);text-decoration:none;padding:0.9rem 2.2rem;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;border-radius:1px;transition:background 0.2s,transform 0.2s}
+    .btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+    .btn-secondary{display:inline-flex;align-items:center;gap:0.6rem;color:var(--ink2);text-decoration:none;padding:0.9rem 2.2rem;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;border:1px solid var(--border2);border-radius:1px;transition:border-color 0.2s,color 0.2s}
+    .btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+    .hero-right{padding-top:5rem;display:flex;flex-direction:column;gap:0.9rem;animation:fadeUp 0.9s 0.15s ease both}
+    .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:1.6rem 2rem;position:relative;overflow:hidden;transition:border-color 0.3s}
+    .stat-card:hover{border-color:var(--gold-border)}
+    .stat-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold)}
+    .stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--gold);line-height:1;margin-bottom:0.35rem}
+    .stat-label{font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+
+    /* SECTIONS */
+    section{padding:7rem 5rem}
+    .section-header{display:flex;align-items:center;gap:1.5rem;margin-bottom:4rem}
+    .section-eyebrow{font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;color:var(--ink);line-height:1.1}
+    .section-line{flex:1;height:1px;background:var(--border)}
+
+    /* AVAILABILITY BANNER */
+    .avail-banner{background:var(--gold-dim);border-top:1px solid var(--gold-border);border-bottom:1px solid var(--gold-border);padding:1rem 5rem;display:flex;align-items:center;gap:1rem}
+    .avail-dot{width:8px;height:8px;background:#4ade80;border-radius:50%;flex-shrink:0;box-shadow:0 0 8px rgba(74,222,128,0.6);animation:pulse 2s infinite}
+    .avail-text{font-size:0.8rem;color:var(--ink2)}
+    .avail-text strong{color:var(--gold);font-weight:600}
+
+    /* RESULTS */
+    #results{background:var(--bg2)}
+    .results-intro{font-size:1.1rem;line-height:1.85;color:var(--ink2);max-width:60ch;margin-bottom:4rem}
+    .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem}
+    .result-card{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:2.2rem;position:relative;overflow:hidden;transition:border-color 0.3s,transform 0.3s}
+    .result-card:hover{border-color:var(--gold-border);transform:translateY(-3px)}
+    .result-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
+    .result-card:hover::after{opacity:1}
+    .result-icon{font-size:1.5rem;margin-bottom:1rem}
+    .result-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--gold);line-height:1;margin-bottom:0.4rem}
+    .result-label{font-size:0.82rem;color:var(--ink2);line-height:1.6;margin-bottom:0.6rem}
+    .result-detail{font-size:0.72rem;color:var(--muted);line-height:1.5}
+    .awards-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .award-card{background:linear-gradient(135deg,var(--surface),var(--bg3));border:1px solid var(--gold-border);border-radius:2px;padding:1.8rem 2rem;display:flex;align-items:flex-start;gap:1.2rem}
+    .award-icon{font-size:1.6rem;flex-shrink:0}
+    .award-text h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--gold);margin-bottom:0.3rem}
+    .award-text p{font-size:0.8rem;color:var(--muted);line-height:1.5}
+
+    /* ABOUT */
+    #about{background:var(--bg3)}
+    .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:start}
+    .about-text p{font-size:1rem;line-height:1.9;color:var(--ink2);margin-bottom:1.4rem}
+    .about-quote{font-family:'Playfair Display',serif;font-size:1.25rem;font-style:italic;color:var(--gold);border-left:2px solid var(--gold);padding-left:1.5rem;margin:2rem 0;line-height:1.65}
+    .about-right{display:flex;flex-direction:column;gap:1rem}
+    .info-card{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:1.6rem 1.8rem;transition:border-color 0.3s}
+    .info-card:hover{border-color:var(--gold-border)}
+    .info-label{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:0.7rem}
+    .info-card h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:0.35rem;line-height:1.4}
+    .info-card p{font-size:0.84rem;color:var(--muted);line-height:1.6}
+
+    /* WORK */
+    #work{background:var(--bg2)}
+    .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+    .work-card{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:2.2rem;position:relative;overflow:hidden;transition:border-color 0.3s,transform 0.3s}
+    .work-card:hover{border-color:var(--gold-border);transform:translateY(-3px)}
+    .work-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s}
+    .work-card:hover::before{opacity:1}
+    .work-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+    .work-tag{font-size:0.64rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:1px;padding:0.2rem 0.65rem;font-weight:500}
+    .work-period{font-size:0.68rem;color:var(--dim);letter-spacing:0.08em}
+    .work-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:0.8rem;line-height:1.3}
+    .work-card p{font-size:0.88rem;line-height:1.8;color:var(--muted)}
+    .work-metrics{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.2rem}
+    .work-metric{font-size:0.66rem;letter-spacing:0.1em;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold-border);padding:0.22rem 0.65rem;border-radius:1px}
+
+    /* WRITING */
+    #writing{background:var(--bg3)}
+    .writing-intro{font-size:1rem;color:var(--muted);line-height:1.7;margin-bottom:3rem;max-width:60ch}
+    .writing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.2rem}
+    .writing-card{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:2rem 2.2rem;display:flex;flex-direction:column;transition:border-color 0.3s,transform 0.3s;cursor:pointer}
+    .writing-card:hover{border-color:var(--gold-border);transform:translateY(-3px)}
+    .writing-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+    .writing-category{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:1px;padding:0.22rem 0.7rem;font-weight:500}
+    .writing-format{font-size:0.62rem;color:var(--dim);letter-spacing:0.1em;text-transform:uppercase}
+    .writing-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:0.7rem;line-height:1.4}
+    .writing-card p{font-size:0.85rem;line-height:1.75;color:var(--muted);flex:1;margin-bottom:1.5rem}
+    .writing-skills{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem}
+    .writing-skill{font-size:0.62rem;color:var(--dim);border:1px solid var(--border2);padding:0.18rem 0.6rem;border-radius:1px}
+    .read-btn{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.74rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);align-self:flex-start;cursor:pointer;background:none;border:none;font-family:inherit;transition:gap 0.2s}
+    .read-btn:hover{gap:0.8rem}
+    .read-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform 0.2s}
+    .read-btn:hover svg{transform:translateX(3px)}
+
+    /* SKILLS */
+    #skills{background:var(--bg2)}
+    .skills-layout{display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start}
+    .skills-intro{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;line-height:1.7;color:var(--ink2)}
+    .skills-intro strong{color:var(--gold);font-style:normal}
+    .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:2rem}
+    .skill-item{padding:1.1rem 1.3rem;background:var(--surface);border:1px solid var(--border);border-radius:2px;transition:border-color 0.2s}
+    .skill-item:hover{border-color:var(--gold-border)}
+    .skill-name{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;color:var(--ink2);margin-bottom:0.7rem}
+    .skill-bar{height:2px;background:var(--border2);border-radius:1px;overflow:hidden}
+    .skill-fill{height:100%;background:linear-gradient(to right,var(--gold),var(--gold2));border-radius:1px;animation:barFill 1.4s ease forwards}
+    @keyframes barFill{from{width:0}}
+    .certs-row{display:flex;flex-wrap:wrap;gap:0.6rem}
+    .cert-badge{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 0.9rem;border-radius:1px;font-weight:400}
+
+    /* CONTACT */
+    #contact{background:var(--bg3);position:relative;overflow:hidden}
+    #contact::before{content:'';position:absolute;top:-300px;left:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(201,168,76,0.04) 0%,transparent 70%);pointer-events:none}
+    .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative}
+    .contact-left h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;margin-bottom:1.4rem;color:var(--ink)}
+    .contact-left h2 em{font-style:italic;color:var(--gold)}
+    .contact-left p{font-size:0.97rem;color:var(--muted);line-height:1.85;max-width:42ch;margin-bottom:2rem}
+    .contact-note{font-size:0.75rem;color:var(--dim);line-height:1.6;border-left:2px solid var(--border2);padding-left:1rem}
+    .contact-links{display:flex;flex-direction:column;gap:0.9rem}
+    .contact-link{display:flex;align-items:center;gap:1.4rem;padding:1.3rem 1.6rem;background:var(--surface);border:1px solid var(--border);border-radius:2px;text-decoration:none;color:var(--ink);transition:border-color 0.25s,transform 0.25s}
+    .contact-link:hover{border-color:var(--gold-border);transform:translateX(6px)}
+    .contact-link-icon{font-size:1.1rem;width:2rem;text-align:center;color:var(--gold)}
+    .contact-link-text strong{display:block;font-size:0.8rem;font-weight:500;margin-bottom:0.15rem;color:var(--ink)}
+    .contact-link-text span{font-size:0.78rem;color:var(--muted)}
+    footer{background:var(--bg);border-top:1px solid var(--border);color:var(--dim);text-align:center;padding:1.8rem 5rem;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase}
+
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:500;backdrop-filter:blur(6px);justify-content:center;align-items:flex-start;padding:4rem 1.5rem 3rem;overflow-y:auto}
+    .modal-overlay.open{display:flex}
+    .modal{background:var(--surface);border:1px solid var(--border2);border-radius:3px;max-width:900px;width:100%;padding:3.5rem 4rem;box-shadow:0 32px 80px rgba(0,0,0,0.6);position:relative;animation:modalIn 0.3s ease}
+    @keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    .modal-close{position:absolute;top:1.4rem;right:1.6rem;background:none;border:1px solid var(--border2);font-size:1.1rem;color:var(--muted);cursor:pointer;transition:all 0.2s;line-height:1;padding:0.4rem 0.7rem;border-radius:1px}
+    .modal-close:hover{color:var(--gold);border-color:var(--gold-border)}
+    .modal-cat{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:0.9rem;display:flex;align-items:center;gap:0.7rem}
+    .modal-cat::after{content:'';flex:1;height:1px;background:var(--border)}
+
+    /* Article content inside modal */
+    .modal-body h1{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--ink);line-height:1.2;margin:0 0 1.6rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border)}
+    .modal-body h2{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--ink);margin:2.4rem 0 0.9rem;padding-bottom:0.3rem;border-bottom:1px solid var(--border)}
+    .modal-body h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink2);margin:1.8rem 0 0.6rem}
+    .modal-body h4{font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;margin:1.4rem 0 0.5rem}
+    .modal-body p{font-size:0.96rem;line-height:1.88;color:var(--ink2);margin-bottom:1.1rem}
+    .modal-body ul{margin:0.5rem 0 1.3rem 1.8rem}
+    .modal-body ol{margin:0.5rem 0 1.3rem 1.8rem}
+    .modal-body li{font-size:0.94rem;line-height:1.82;color:var(--ink2);margin-bottom:0.5rem}
+    .modal-body strong{font-weight:600;color:var(--ink)}
+    .modal-body em{font-style:italic;color:var(--ink2)}
+    .modal-body a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-border)}
+    .modal-body a:hover{border-bottom-color:var(--gold)}
+    .modal-body table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.85rem}
+    .modal-body th{background:var(--gold);color:var(--bg);padding:0.65rem 1rem;text-align:left;font-weight:600;font-size:0.78rem;letter-spacing:0.05em}
+    .modal-body td{padding:0.6rem 1rem;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:top}
+    .modal-body tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
+    .modal-body blockquote{border-left:2px solid var(--gold);padding-left:1.5rem;margin:1.5rem 0;font-style:italic;color:var(--muted)}
+    .modal-editor-note{background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:2px;padding:0.8rem 1.2rem;margin-bottom:1.5rem;font-size:0.78rem;color:var(--muted);font-style:italic}
+
+    /* ANIMATIONS */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* DIVIDER */
+    .divider{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:0 5rem}
+
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem}.nav-links{display:none}
+      #hero,.about-grid,.skills-layout,.contact-inner,.results-grid,.work-grid,.awards-row{grid-template-columns:1fr}
+      #hero{padding:6rem 1.5rem 3rem;min-height:auto}
+      section{padding:4rem 1.5rem}
+      .avail-banner,.divider,.footer{padding-left:1.5rem;padding-right:1.5rem}
+      .modal{padding:2rem 1.3rem}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#hero" class="nav-logo">Saad <span>Latif</span></a>
+    <ul class="nav-links">
+      <li><a href="#results">Results</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Experience</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact" class="nav-hire">Let's Talk</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span class="hero-badge-text">Open to Remote & Part-Time Roles</span>
+      </div>
+      <h1>Content That<br/><em>Ranks.</em> Copy<br/>That Converts.</h1>
+      <p class="hero-desc">I'm Saad Latif — a content marketer and brand copywriter with 5+ years turning search intent into organic traffic, and browsers into buyers. Available for remote engagements worldwide.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">SEO Content</span>
+        <span class="hero-tag">Brand Copywriting</span>
+        <span class="hero-tag">Tech &amp; SaaS</span>
+        <span class="hero-tag">Telecom</span>
+        <span class="hero-tag">Finance</span>
+        <span class="hero-tag">Remote-Ready</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#writing" class="btn-primary">See My Work <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-num">2025</div>
+        <div class="stat-label">Top Performer of the Year — Content · IBEX Global</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years of SEO, Content &amp; Copywriting Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Producing SEO Content &amp; Copy Across Multiple Industries</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Professional Certifications — Google &amp; Semrush</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVAILABILITY BANNER -->
+  <div class="avail-banner">
+    <div class="avail-dot"></div>
+    <p class="avail-text"><strong>Currently available</strong> for remote freelance, part-time, and full-time engagements. Comfortable with async workflows, global time zones, and CMS platforms.</p>
+  </div>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Measurable Impact</div>
+        <h2 class="section-title">Results That Move Numbers</h2>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <p class="results-intro reveal">Every piece of content I produce is built on strategy and measured by outcomes. Here's what consistent, data-driven content work looks like in practice.</p>
+    <div class="results-grid reveal">
+      <div class="result-card">
+        <div class="result-icon">📈</div>
+        <div class="result-num">E-E-A-T</div>
+        <div class="result-label">Content built to Google's quality standard — Experience, Expertise, Authoritativeness, Trustworthiness</div>
+        <div class="result-detail">First-person POV, cited sources, structured H-tag hierarchy, and intent-mapped keyword placement on every piece</div>
+      </div>
+      <div class="result-card">
+        <div class="result-icon">🔗</div>
+        <div class="result-num">DR 50+</div>
+        <div class="result-label">Domain authority of publications where my content and link-building work has been placed</div>
+        <div class="result-detail">Off-page campaigns targeting competitive telecom keywords in U.S. markets</div>
+      </div>
+      <div class="result-card">
+        <div class="result-icon">🔍</div>
+        <div class="result-num">SERP-First</div>
+        <div class="result-label">Every piece starts with competitive SERP analysis, keyword clustering, and search intent mapping — before a single word is written</div>
+        <div class="result-detail">Strategy before execution. Content that earns rankings isn't an accident — it's architecture.</div>
+      </div>
+    </div>
+    <div class="awards-row reveal">
+      <div class="award-card">
+        <div class="award-icon">🏆</div>
+        <div class="award-text">
+          <h4>Top Performer of the Year — Content</h4>
+          <p>IBEX Global · Marketing Sciences Division · 2025<br/>Recognized for consistent quality, output volume, and zero-miss deadline record across an entire annual cycle.</p>
+        </div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">🎓</div>
+        <div class="award-text">
+          <h4>4 Professional Certifications</h4>
+          <p>Google Ads (Coursera, 2025) · PPC Fundamentals (Semrush, 2025) · Search Campaign (Coursera, 2025) · Project Management (Coursera, 2023)<br/>Continuously upskilling to stay ahead of algorithm shifts and platform changes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Background</div>
+        <h2 class="section-title">Who I Am</h2>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm Saad Latif — a content marketer and copywriter based in Lahore, Pakistan, with five years of experience building content that earns rankings and moves readers. My focus is Tech/SaaS, Telecom, and Finance: three verticals where precision, credibility, and search intent are non-negotiable.</p>
+        <p>At IBEX Global's Marketing Sciences division, I produce high-volume SEO content and run off-page link-building campaigns targeting competitive U.S. telecom keywords. Before that, I spent two years as an independent writer — taking briefs from remote clients, adapting to niche after niche, and learning to make every word earn its place.</p>
+        <p>I work comfortably in async, remote environments. I'm fluent in SEO tools (Semrush, Ahrefs, GSC, GA4), comfortable with most CMS platforms, and experienced with editorial workflows. I take briefs seriously, meet deadlines without chasing, and believe that great content starts with understanding the reader before the algorithm.</p>
+      </div>
+      <div class="about-right reveal">
+        <div class="info-card">
+          <div class="info-label">Current Role</div>
+          <h4>Content Marketer — IBEX Global</h4>
+          <p>Marketing Sciences Division · Oct 2023 – Present<br/>SEO strategy, long-form content, web copy, and link-building for competitive telecom clients in the U.S. market</p>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Remote Work Setup</div>
+          <h4>Fully Async-Ready</h4>
+          <p>Stable internet · Overlap-friendly hours for EST/GMT · Experienced with Slack, Trello, Google Workspace, Notion · Available for immediate start</p>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Niche Expertise</div>
+          <h4>Tech/SaaS · Telecom · Finance</h4>
+          <p>Deep familiarity with the vocabulary, buyer journey, and competitive SERP landscapes in all three verticals</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Experience</div>
+        <h2 class="section-title">Where I've Worked</h2>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="work-grid">
+      <div class="work-card reveal">
+        <div class="work-header">
+          <span class="work-tag">Full-Time · On-Site</span>
+          <span class="work-period">Oct 2023 – Present</span>
+        </div>
+        <h3>Content Marketer — IBEX Global</h3>
+        <p>Marketing Sciences Division. Producing SEO-first blogs and web copy for major U.S. telecom brands. Leading off-page link-building campaigns targeting competitive keywords. Coordinating with internal teams and external publishers to maintain content pipeline.</p>
+        <div class="work-metrics">
+          <span class="work-metric">🏆 Top Performer 2025</span>
+          <span class="work-metric">Telecom Niche</span>
+          <span class="work-metric">Link Building</span>
+          <span class="work-metric">U.S. Market</span>
+        </div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-header">
+          <span class="work-tag">Freelance · Remote</span>
+          <span class="work-period">Feb 2020 – Oct 2023</span>
+        </div>
+        <h3>Freelance Content Writer</h3>
+        <p>Produced research-backed, SEO-optimized content for remote clients across technology, AI, economics, and marketing. Managed multiple assignments simultaneously — independently, without supervision, and without missing deadlines.</p>
+        <div class="work-metrics">
+          <span class="work-metric">Remote-First</span>
+          <span class="work-metric">Tech · AI · Finance</span>
+          <span class="work-metric">Async Workflows</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING SAMPLES -->
+  <section id="writing">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Portfolio</div>
+        <h2 class="section-title">Writing Samples</h2>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <p class="writing-intro reveal">Five pieces covering telecom, tech, and data — each demonstrating a different format and content objective. Click any card to read the full article.</p>
+    <div class="writing-grid" id="writingGrid"></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Toolbox</div>
+        <h2 class="section-title">Skills &amp; Tools</h2>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-layout">
+      <div class="reveal">
+        <p class="skills-intro">Strategy-first thinking, backed by tools that <strong>make it measurable</strong>. I've used every one of these in production — not just in courses.</p>
+      </div>
+      <div>
+        <div class="skills-grid reveal">
+          <div class="skill-item"><div class="skill-name">SEO Strategy</div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Long-Form Content</div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Brand Copywriting</div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Semrush / Ahrefs</div><div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Google Analytics 4</div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Off-Page / Link Building</div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Keyword Research</div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Content Strategy</div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        </div>
+        <div class="certs-row reveal">
+          <span class="cert-badge">Google Ads — Coursera 2025</span>
+          <span class="cert-badge">PPC Fundamentals — Semrush 2025</span>
+          <span class="cert-badge">Search Campaign — Coursera 2025</span>
+          <span class="cert-badge">Project Management — Coursera 2023</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Get in Touch</div>
+        <h2 class="section-title">Let's Work Together</h2>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <h2>Let's build something<br/><em>worth reading.</em></h2>
+        <p>Whether you need content that ranks, copy that converts, or a strategy that scales — I'm open to remote freelance, part-time, and full-time opportunities worldwide.</p>
+        <p class="contact-note">I respond to all inquiries within 24 hours. Rates are competitive and negotiable based on scope.</p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:saadlatif7111@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉</span>
+          <div class="contact-link-text"><strong>Email</strong><span>saadlatif7111@gmail.com</span></div>
+        </a>
+        <a href="tel:+923166917049" class="contact-link">
+          <span class="contact-link-icon">📱</span>
+          <div class="contact-link-text"><strong>Mobile / WhatsApp</strong><span>+92 316 6917049</span></div>
+        </a>
+        <a href="https://www.linkedin.com/in/saad-latif-5a7895217/" target="_blank" class="contact-link">
+          <span class="contact-link-icon">in</span>
+          <div class="contact-link-text"><strong>LinkedIn</strong><span>linkedin.com/in/saad-latif-5a7895217</span></div>
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-link-icon">📍</span>
+          <div class="contact-link-text"><strong>Location</strong><span>Lahore, Pakistan — Remote-First</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer><p>© 2025 Saad Latif — Content Marketer &amp; SEO Copywriter · Lahore, Pakistan · Available Worldwide</p></footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕ Close</button>
+      <div class="modal-cat" id="modalCat"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ─── Writing Samples Data ───
+    const samples = [
+      {
+        id: 'att',
+        category: 'Telecom · SEO Article',
+        format: 'Product Explainer',
+        title: "AT&T Internet Speed Tiers Explained — Which One Fits Your Needs?",
+        desc: "A first-person, reader-trust SEO piece breaking down AT&T Fiber's speed tier lineup with comparison tables, buyer guidance, and benefit breakdowns — optimized for high-intent telecom search terms.",
+        skills: ['SEO Writing', 'Comparison Tables', 'Telecom', 'Long-Form', 'First-Person POV'],
+        body: `<h1>AT&amp;T Internet Speed Tiers Explained — Which One Fits Your Needs?</h1>
+<p>I moved to a new state a year ago. And, while I had sorted out everything before moving into my new house, I couldn't find a reliable internet provider. Though I had multiple options, none of the internet service providers (ISPs) operating in my new zip code matched the speeds I needed.</p>
+<p>Luckily, my new neighbor, who happened to be a hard-core gamer like me, suggested that I go for AT&amp;T Internet. It was a fiber connection, and for someone who had never used it before, I was a bit skeptical about it.</p>
+<p>However, AT&amp;T Internet plans and pricing caught my attention. And, on my neighbor's recommendation, I subscribed to one of its high-speed, yet affordable, internet plans.</p>
+<p>Here, I'll explain all the internet plans offered by AT&amp;T Internet. I'll explain what speeds they offer, their cost, and how you can choose the right AT&amp;T Internet plan, one that perfectly fits your needs.</p>
+<h2>AT&amp;T Fiber Internet Plans</h2>
+<p>One of the best things I've experienced after using a fiber internet connection is its symmetrical speeds. Fiber internet offers similar download and upload speeds and is considered the gold standard for internet connections.</p>
+<p>Having said that, it doesn't matter which AT&amp;T Internet plan you opt for; you'll get blazing-fast, symmetrical internet speeds. Here are the internet plans offered by AT&amp;T Internet:</p>
+<table>
+<tr><th>Plans</th><th>Speeds Offered</th></tr>
+<tr><td><strong>AT&amp;T Fiber Internet 300</strong></td><td>300 Mbps equal upload and download speeds*</td></tr>
+<tr><td><strong>AT&amp;T Fiber Internet 500</strong></td><td>500 Mbps equal upload and download speeds*</td></tr>
+<tr><td><strong>AT&amp;T Fiber Internet 1000</strong></td><td>1000 Mbps equal upload and download speeds*</td></tr>
+<tr><td><strong>AT&amp;T Fiber Internet 2 GIG</strong></td><td>2-Gig equal upload and download speeds*</td></tr>
+<tr><td><strong>AT&amp;T Fiber Internet 5 GIG</strong></td><td>5-Gig equal upload and download speeds*</td></tr>
+</table>
+<p><em>*Please note that actual speeds may vary.</em></p>
+<h2>How to Choose the Best AT&amp;T Internet Plan?</h2>
+<p>One of the best ways to choose an internet plan that fits your needs is by determining your online activities and the number of electronic devices in your home. The table below explains how much internet speed is required to conduct different online tasks:</p>
+<table>
+<tr><th>Online Activities</th><th>Speeds Required</th><th>Number of Users</th></tr>
+<tr><td>Social media browsing, internet surfing, streaming music, sending/receiving emails</td><td>0–5 Mbps</td><td>1–2</td></tr>
+<tr><td>Casual streaming, voice and video calling, online shopping, and mobile games</td><td>5–40 Mbps</td><td>3–4</td></tr>
+<tr><td>HD streaming, online gaming, sending/receiving large files, and video conferencing</td><td>40–100 Mbps</td><td>5–7</td></tr>
+<tr><td>4K and HD streaming, playing multiplayer games, and downloading/receiving large files simultaneously</td><td>100–500 Mbps</td><td>8–10</td></tr>
+<tr><td>All activities mentioned above</td><td>500 Mbps+</td><td>10+</td></tr>
+</table>
+<h2>Benefits of Choosing AT&amp;T Internet</h2>
+<p>Symmetrical and super-fast speeds are not the only perks offered by AT&amp;T Internet. Below, I'll explain a few more reasons why you should definitely opt for this high-speed provider.</p>
+<h3>Unlimited Data</h3>
+<p>It doesn't matter which AT&amp;T Internet plan you subscribe to; you get to enjoy unlimited data. All AT&amp;T internet plans are uncapped, and you can freely use the data without having to worry about the overage fee.</p>
+<p>Also, besides an overage fee, some ISPs throttle users' connections when they exceed allocated data limits. Since there are no data caps on AT&amp;T Internet plans, users might not experience any unexpected slowdowns.</p>
+<h3>No Contracts</h3>
+<p>Annual contracts can be a hassle, especially when you're tied to an ISP that does not live up to its promises. However, AT&amp;T Internet trusts the quality of its service and does not bind its customers to annual contracts.</p>
+<p>As an AT&amp;T Internet customer, you can opt out of their services at any time, without paying any sort of early termination fee. Besides no annual contracts, AT&amp;T Internet also offers a price lock on select plans.</p>
+<h3>Great Customer Support</h3>
+<p>Another perk of subscribing to AT&amp;T Internet is the ever-responsive customer service. I believe that AT&amp;T Internet values its customers more than anything. And, to ensure that their queries are resolved without long waiting times and frustrating redirects, they offer great customer support.</p>
+<p>Personally, I've had a few interactions with AT&amp;T customer support when I had to upgrade my internet plan. Besides helpful insights, the customer service rep also helped me choose the right plan, without trying to upsell their services.</p>
+<h3>No Equipment Fee</h3>
+<p>AT&amp;T Internet has settled the debate of renting vs. buying the router, because it offers it without charging any fee. I've been using AT&amp;T's internet equipment since I first subscribed to it, and I believe that it's one of the best equipment currently available.</p>
+<h3>Security Features</h3>
+<p>In addition, AT&amp;T Internet also takes solid measures to ensure its customers' online security. It offers ActiveArmor, a security suite that can offer extreme protection against malware and viruses.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>In how many states is AT&amp;T Internet available?</h3>
+<p>AT&amp;T Internet currently offers its services in 21 states.</p>
+<h3>Does AT&amp;T Internet offer bundle deals?</h3>
+<p>Yes, you can bundle AT&amp;T fiber internet with DIRECTV. You can get up to 1 GIG speeds and more than 120 channels in the bundle offer.</p>
+<h3>Does AT&amp;T Internet offer 24/7 customer service?</h3>
+<p>Yes, AT&amp;T internet offers customer support around the clock.</p>`
+      },
+      {
+        id: 'visa',
+        category: 'Tech · Feature Article',
+        format: 'Explainer / How-To',
+        title: "From Paperwork to Pixels: How Tech Is Transforming the Travel Visa Process",
+        desc: "A narrative-driven explainer on e-visa technology — covering AI/ML in immigration processing, digital biometrics, real-time tracking, and the trade-offs of going paperless. Demonstrates tech topic fluency and structured editorial thinking.",
+        skills: ['Tech Writing', 'AI/ML Topics', 'Narrative Structure', 'Pros & Cons Format', 'FAQ Optimization'],
+        body: `<h1>From Paperwork to Pixels: How Tech Is Transforming the Travel Visa Process</h1>
+<p>Not too long ago, the visa process was a necessary evil. It wouldn't be wrong to say that the word "visa" was synonymous with "stress". Long waiting times, submitting dozens of documents, and then waiting again for visa approval — sounds hectic, right?</p>
+<p>On the flipside, the consulates, too, are under immense pressure. Thousands of applications to approve and millions of documents to verify, that too, while managing backlogs.</p>
+<p>The whole visa process feels like a mess now that I think about it. However, technology has stepped in to help, introducing the concept of a <strong>digital visa</strong>. Now, people don't even need to get up from their rocking chair to apply for one.</p>
+<p>From submitting documents to completing your biometric verification for travel, you can receive a valid visa and travel around the world. Not only does a digital visa cut the waiting time, it also simplifies the whole process.</p>
+<p>Here, I'll explain how technology has transformed the travel visa process and how it has eased traveling to different parts of the world today.</p>
+<h2>What is Digital Visa?</h2>
+<p>A digital visa is often referred to as "e-visa" or "electronic visa". As the name indicates, the e-visa technology replaces the traditional process of applying for a visa by offering digital platforms. The automated visa process technology enables you to process your visa application without stepping out of your home.</p>
+<p>The digital visa platforms allow travelers to upload digital travel documents. Plus, as I mentioned, biometric verification can also be completed with the help of e-visa technology, which I believe makes the whole process a walk in the park.</p>
+<p>So, with a digital visa, you don't need to visit an embassy or a consulate, stand in long queues, and patiently wait for your turn. Also, as of today, there are hundreds of countries that accept online visa applications.</p>
+<h2>How to Apply for a Digital Visa</h2>
+<p>Before I explain how the technology has revolutionized the travel visa process, let me tell you how you can apply for a digital visa.</p>
+<p>Generally, every country follows different practices when it comes to offering a digital visa. However, the crux remains the same: to assist people by cutting down long visa application processes by offering a digital platform where they can upload the required documents and get their visas approved.</p>
+<p>Having said that, you need to <strong>visit the official website or portal of the destination country to apply for a digital visa</strong>. Typically, an account is created on the website or portal where you upload the required documents.</p>
+<p>The processing fee for an e-visa also varies, and you can pay it with your credit or debit card. And, once you complete the required fields, the destination country usually emails you your e-visa, which you should print out and present to officials upon arrival.</p>
+<h2>Role of Technology in Reshaping Travel Visa Process</h2>
+<p>It's safe to say that the digital visa would've remained a distant dream without the ever-evolving technology. Whether it's AI in visa processing, digital identity verification, or tech-enabled immigration systems, technology is the driving force behind this revolution.</p>
+<h3>Visa Application Submission</h3>
+<p>As I have mentioned multiple times here, the visa application submission has become significantly easier today. You don't even need to visit an embassy with your documents.</p>
+<p>You can simply scan the required documents and upload them to the visa application portal. Besides being convenient and time-saving, it also reduces the risks involved with manual data entry.</p>
+<p>Other than the paperwork, people can also upload their biometrics, such as facial recognition data or fingerprints.</p>
+<p>As for governments offering digital visas, they have less paperwork to deal with. Plus, digital biometric verification can speed up the visa process and help them maintain a database of frequent travelers.</p>
+<h3>Data Process and Risk Evaluation</h3>
+<p>Embassies or consulates receive hundreds of visa applications. Traditionally, reviewing every visa application manually takes hours or even days, which significantly slows down the process.</p>
+<p>However, with the help of artificial intelligence (AI) and machine learning (ML), powerful tools are available today that can process a large volume of visa applications with minimal human interference.</p>
+<p>Such software and tools are smart and can detect any anomalies in travelers' history. They can also identify potential risks in visa applications and approve or reject them accordingly.</p>
+<h3>Real-Time Tracking</h3>
+<p>Gone are the days when you had to anxiously wait for a call or an email from the embassy or consulate. Today, most countries allow travelers to track their visa applications in real-time.</p>
+<p>The streamlined visa application systems have empowered travelers to know the expected time of their visa arrival. This not only reduces the uncertainty for travelers but also helps them plan their trips accordingly.</p>
+<h2>Benefits of Digital Visa Process</h2>
+<ul>
+<li><strong>Quick Services</strong> — People can apply for a digital visa without filling out the paperwork or visiting an embassy. While this helps save time for travelers, it also means consulate staff don't have to deal with a stack of documents.</li>
+<li><strong>Better Security</strong> — Online visa applications include biometric verification for travel, digital identity verification, and other factors that enhance the process's security.</li>
+<li><strong>Cost Saving</strong> — Technologies like ML and AI in visa processing are a game-changer, both in terms of time and cost savings. Such technologies can process a large volume of online visa applications simultaneously and ultimately reduce human effort, time, and costs involved.</li>
+</ul>
+<h2>Challenges Posed by Digital Visa Process</h2>
+<ul>
+<li><strong>Cybersecurity Threats</strong> — Consular officials must constantly improve their portals' or website security to ensure that no cybercrime attack can corrupt or hack the travelers' sensitive data.</li>
+<li><strong>Digital Divide</strong> — Not everyone has access to a digital visa, and the consulate must create a mechanism to narrow down this digital divide.</li>
+<li><strong>Bias</strong> — AI tools are well-known for producing biased results. Consulates must also ensure to take fair and unbiased steps while reviewing online visa applications of travelers.</li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Do all countries offer a digital visa?</h3>
+<p>No, not all countries in the world offer digital visa services, as some countries still process applications manually.</p>
+<h3>Is a visa on arrival different than a digital visa?</h3>
+<p>Yes, a visa on arrival is different than a digital visa. You apply for a visa on arrival after arriving at your destination. On the other hand, you apply for a digital visa before flying to your destination.</p>
+<h3>How do I get my passport stamped in case of an e-visa?</h3>
+<p>Usually, e-visas are not stamped on passports. You just print it out and hand it over at immigration upon arrival.</p>`
+      },
+      {
+        id: 'streaming',
+        category: 'Tech · Deep Dive',
+        format: 'Educational / Explainer',
+        title: "How Data Analytics is Deciding the Next Big Streaming Hit",
+        desc: "An in-depth editorial on how Netflix and other OTT platforms use AI, ML, NLP, and predictive analytics to personalize content and shape acquisition decisions — with reader-friendly analogies and a clear jump-to structure.",
+        skills: ['Tech Writing', 'Data/AI Topics', 'Editorial Voice', 'Structured Navigation', 'OTT Industry'],
+        body: `<h1>How Data Analytics is Deciding the Next Big Streaming Hit</h1>
+<p>"Netflix and chill" is my motto on the weekends. Netflix's smart and personalized recommendations fuel my movie marathon and keep me hooked to my TV screen.</p>
+<p>But have you ever really wondered how intelligent Netflix has become over the years? Well, not just Netflix, but other Over-The-Top (OTT) platforms like HBO, Paramount+, Hulu, and more. The question is, how do these platforms know what kind of movies or shows match my taste?</p>
+<p>Well, it's the <strong>data analytics</strong> in streaming that makes it possible for OTT platforms to personalize our content preferences.</p>
+<p>And you know what's great about it? We don't need to find likeable shows and movies on such platforms. OTT platforms themselves analyze our historical data and recommend shows and movies that we would like to watch (in most cases).</p>
+<p>Nonetheless, starting by explaining what data analytics is, I'll explore its profound effects on the streaming industry in this article.</p>
+<h2>What Is Data Analytics?</h2>
+<p>Technically, data analytics is the process of collecting information to analyze, process, and generate fruitful results. Data analytics in streaming explains how OTT platforms suggest personalized content to their users.</p>
+<p>The streaming platform analytics constantly monitor the hidden patterns, trends, behaviors, and preferences of the users. After collecting this useful information, the algorithm of the streaming platforms offers personalized content suggestions.</p>
+<h2>Role of AI in Streaming Platform Analytics</h2>
+<p>It wouldn't be an overstatement to say that artificial intelligence (AI) is the backbone of data-driven streaming decisions. The algorithms of the streaming platforms, which are responsible for delivering personalized content, are driven by AI.</p>
+<p>The digital entertainment analytics are primarily based on how users engage with content on streaming platforms. For instance, even if you give a movie a thumbs-up or thumbs down on Netflix, it gives a signal to the platform about your preferences.</p>
+<p>That said, the data analytics in streaming aren't solely dependent on the algorithms. Machine learning (ML), natural language processing (NLP), and computer vision all play equally important roles:</p>
+<ul>
+<li><strong>Machine Learning:</strong> It is responsible for learning users' preferences. ML does an audience behavior analysis by studying their watch history, likes, dislikes, watch time, and how they interact with the platform.</li>
+<li><strong>Natural Language Processing:</strong> It improves the users' searchability. NLP understands and analyzes users' queries on the streaming platforms. Then, NLP matches it with the big data available on the platform and offers personalized results.</li>
+<li><strong>Computer Vision:</strong> It assists in the classification of the content available on streaming platforms. Computer Vision analyzes the video elements and helps in thumbnail creation and content indexing.</li>
+</ul>
+<h2>Role of Data Analytics in User Behavior Tracking</h2>
+<p>By now, you've got a pretty fair idea of how data analytics in streaming suggests likeable content, right to our screens. However, let's dive deep and understand how data analytics track user behavior on streaming platforms:</p>
+<h3>Real-Time Personalization</h3>
+<p>AI-driven content recommendations play a key role in offering real-time personalization.</p>
+<p>I've already mentioned above that streaming platforms collect different types of data. And, based on the collected data, streaming platforms create individual profiles of each user with the help of AI.</p>
+<p>Now, keep in mind that algorithms on streaming platforms are dynamic. They keep adapting according to users' behaviors. For instance, if someone switches to horror from comedy, then the streaming platform's algorithm will also change its personalization experience for them.</p>
+<h3>Recommendation Engine</h3>
+<p>Streaming platforms take help from a recommendation engine to compare the collected data. Technically, it's a tool that compares a user's watch history, watch time, likes, or dislikes with other users on the platform.</p>
+<p>One of the primary responsibilities of a recommendation engine is to find a distinctive pattern from the collected data. And, based on the derived results, it curates personalized recommendations for users they likely want to watch.</p>
+<p>Typically, a recommendation engine filters data in two ways:</p>
+<ul>
+<li><strong>Collaborative Filtering:</strong> This filtering type compares an individual's profile with users having similar interests. Then, it recommends shows and movies to an individual that users with similar interests previously enjoyed.</li>
+<li><strong>Content-Based Filtering:</strong> It simply tracks your watch history, watch time, content's genre, theme, cast, and style to recommend movies and shows.</li>
+</ul>
+<h3>Predictive Analytics in Entertainment</h3>
+<p>While the recommendation engine suggests movies and shows by using multiple content filtering types, predictive analytics analyzes your past behaviors to foresee what you want to watch in the future. Let me explain it with an example:</p>
+<p>You always watch horror movies on Saturday nights. Then, the predictive analytics on streaming platforms adjust to your behaviors accordingly and recommend horror movies on Saturday nights.</p>
+<p>That said, the data analytics and AI involved in recommending personalized content constantly evolve. As soon as it detects a new pattern in your watch history, watch time, or other relevant factors, it starts suggesting content based on it.</p>
+<h2>How Data Analytics Improves the Streaming Services</h2>
+<p>According to Wired, more than 80% of movies and shows that people watch on Netflix are AI-driven content recommendations. I believe this fact pretty much explains the significance of data analytics in streaming.</p>
+<h3>Personalized Content</h3>
+<p>It is likely the biggest upside of using big data in streaming platforms. I've already explained how streaming services curate content recommendations based on our behaviors and preferences.</p>
+<p>The personalized content not only engages the viewers but keeps them hooked to the platform. And, not to mention that it also saves a considerable amount of time to find a movie or a show that matches our taste.</p>
+<h3>Variety of Content</h3>
+<p>Streaming platforms offer a massive content library to their viewers. However, with the help of data analytics, they can regularly monitor movies and shows people look for on their platform. And, this way, they can acquire those movies and shows for their viewers.</p>
+<h3>Enhanced User Experience</h3>
+<p>Streaming platforms improve their services with the help of collected data. By monitoring users' behaviors, search patterns, buffering times, and other features, streaming platforms actively fix those issues and offer a smooth experience to viewers.</p>
+<p>Other than this, streaming platforms also counter the churn rates. For instance, data analytics might help them predict why a user is likely to cancel their subscription. So, they can implement different retention strategies to prevent churn.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Can AI in streaming reduce buffering issues?</h3>
+<p>Yes, adaptive bitrate streaming is used on OTT platforms that can predict a user's network and make adjustments in the content's quality for a seamless experience.</p>
+<h3>Can the use of AI by streaming platforms stop content piracy?</h3>
+<p>Yes, the use of biometrics and watermarks on content available on streaming platforms can effectively counter piracy issues.</p>
+<h3>Can data analytics recommend content based on our demographics?</h3>
+<p>Yes, data analytics can also recommend content based on our income, age, gender, and other relevant factors.</p>
+<h3>Does YouTube use data analytics to recommend personalized content?</h3>
+<p>Yes, YouTube also monitors our behaviors, preferences, and watch history to offer personalized content.</p>
+<h3>What is smart caching?</h3>
+<p>Smart caching is the process by which AI preloads a movie or a show on its local server by predicting its popularity in a region. This process reduces the delivery time and enables faster loading of the content on the streaming platform.</p>`
+      },
+      {
+        id: 'montana',
+        category: 'Telecom · Web Copy',
+        format: 'State Landing Page',
+        title: "Top Internet Providers in Montana",
+        desc: "A structured CMS web copy template for a high-traffic state-level ISP comparison page — featuring hero copy, key takeaways, coverage statistics, speed data, use-case tabs, and buyer guidance sections. Demonstrates enterprise web copy and UX-aware content architecture.",
+        skills: ['Web Copy', 'CMS Structure', 'UX Writing', 'Data Integration', 'Telecom', 'ISP Comparison'],
+        body: `<div class="modal-editor-note">📝 Editor's note: This is a structured web copy template for a CMS-driven state landing page. Yellow-highlighted annotations in the original document (such as DB integrations and dynamic content fields) are omitted here — the body copy, headings, and structural logic represent the writing deliverable.</div>
+<h1>Top Internet Providers in Montana</h1>
+<h2>Montana Leading Internet Providers</h2>
+<p>Here are the top three internet providers in Montana, chosen for their speeds, reliability, and flexible plans.</p>
+<h2>Key Takeaways</h2>
+<ul>
+<li><strong>Ziply Fiber</strong> stands out for its symmetrical speeds in select ZIPs, while <strong>Spectrum</strong> offers reliable cable connectivity, and <strong>Verizon 5G</strong> leads in 5G fixed wireless.</li>
+<li>Montana offers multiple connection types: cable, fiber, satellite, and fixed wireless.</li>
+<li>Basic-tier internet plans cost around <strong>$20/mo.</strong> for symmetrical speeds up to 300 Mbps, which are great for small-to-mid-sized households with moderate usage.</li>
+<li>Residents in Montana can <strong>bundle their internet with cable TV</strong> and phone services and enjoy numerous perks, such as free WiFi equipment and installation.</li>
+</ul>
+<h2>Internet Coverage in Montana</h2>
+<p>Montana, the "Big Sky Country," has experienced major growth in internet infrastructure in recent years. With overall coverage continuing to improve, residents can enjoy high-speed internet for streaming, gaming, work, shopping, and online learning.</p>
+<table>
+<tr><th>91.7%</th><th>68.7%</th><th>11.6%</th><th>8.3%</th></tr>
+<tr><td>Overall Internet Access</td><td>Wired Broadband Access</td><td>Satellite Internet Access</td><td>No Internet Access</td></tr>
+</table>
+<p><em>Reference: U.S. Census Bureau, American Community Survey 1-Year Estimates, 2024.</em></p>
+<h2>Statewide Speed Performance</h2>
+<table>
+<tr><th>Download</th><th>Upload</th><th>Latency</th></tr>
+<tr><td>231.56 Mbps</td><td>28.21 Mbps</td><td>16 ms</td></tr>
+</table>
+<p><em>Average speed rates as per Ookla's Speedtest® results for Q4 2025.</em></p>
+<h2>Popular Internet Providers in Montana</h2>
+<p>Owing to each user's unique requirements, we've listed all popular providers offering fiber, hybrid fiber coaxial, 5G, cable, and satellite internet in Montana.</p>
+<h2>Find Internet in Montana that Fits Your Needs</h2>
+<h2>Best Internet for Remote Workers in Montana</h2>
+<p>Stay productive, attend virtual meetings, and handle bandwidth-heavy applications with this reliable, high-speed internet.</p>
+<h3>Why we recommend Verizon</h3>
+<p>Verizon 5G delivers high-speed wireless connectivity to remote professionals to attend online meetings, download large files, and use bandwidth-intensive tools. With <strong>multi-year price guarantees</strong> and <strong>no data caps</strong>, remote workers can stream, upload, and collaborate without interruptions.</p>
+<h2>Best Internet for Gamers and Streamers in Montana</h2>
+<p>Enjoy low-latency and lag-free gaming with your friends, powered by a high-speed fiber internet provider.</p>
+<h3>Why we recommend Ziply Fiber</h3>
+<p>Ziply Fiber offers ultra-fast symmetrical fiber speeds to back your intense gaming sessions. With value-added features like <strong>Whole-home WiFi</strong> and <strong>uncapped plans</strong>, you can enjoy low-ping rates and lag-free games across multiple devices, even during peak hours.</p>
+<h2>Best Internet for Entertainment Enthusiasts in Montana</h2>
+<p>Watch movies, sports, news, and more without compromising on quality with a top connection in Montana.</p>
+<h3>Why we recommend Spectrum</h3>
+<p>Spectrum is a top choice for entertainment buffs who want to binge-watch their favorite shows and movies in HD. With <strong>over 230 channels</strong> and the Spectrum TV app, users can also enjoy premium and on-demand content, such as sports, news, and movies, directly on their TV screens.</p>
+<h2>Top Provider with the Widest Coverage in Montana</h2>
+<p>Enjoy consistent and high-speed internet wherever you are in Montana with our recommended internet provider.</p>
+<h3>Why we recommend Hughesnet</h3>
+<p>Hughesnet keeps the rural users connected to the world when wired connections fail. With unlimited data and Hughesnet Fusion technology, users can enjoy low-latency internet for surfing, working, streaming, and playing.</p>
+<h2>How to Choose an Internet Provider in Montana?</h2>
+<p>Finding an internet provider that meets your household's online needs can be challenging. That's why we've compiled a detailed list of top internet providers in Montana, based on our in-depth research, comparisons, and analysis of user requirements.</p>
+<p>However, if you want to do your own research, the following questions will help you choose the top internet provider in Montana:</p>
+<ul>
+<li><strong>Are the speeds fast enough to support your online activities?</strong> Choose an internet plan that offers sufficient speeds to support your online activities.</li>
+<li><strong>Are there any hidden costs?</strong> Read the FCC Broadband Labels from the provider to get a complete breakdown of what you will be paying for.</li>
+<li><strong>Are there any contracts?</strong> Decide whether you're comfortable with a long-term contract or want the flexibility of a no-contract plan.</li>
+<li><strong>Are the customer support agents easily accessible?</strong> Assess whether the customer support agents are responsive, friendly, and available round the clock to resolve your queries.</li>
+</ul>
+<h2>Connectivity Options in Montana by City</h2>
+<p>If you're looking for internet plans and deals within the state of Montana, we've got you covered. Simply select your city and get a breakdown of all the available options.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>What internet speeds can I get with a fiber connection in Montana?</h3>
+<p>Ziply Fiber, a fiber-backed connection, can offer internet speeds up to <strong>50 Gig</strong> in select areas.</p>
+<h3>Which internet provider is best for low-income households in Montana?</h3>
+<p>Top internet providers offering low-income internet in Montana include Spectrum, Verizon, and Ziply Fiber. Eligibility may vary by each provider.</p>
+<h3>Are there any affordable plans for seniors in Montana?</h3>
+<p>Yes, seniors in Montana can access affordable internet plans, often priced between $20 and $30 per month, through providers like Spectrum, AT&amp;T, and Ziply Fiber.</p>
+<h3>Which internet providers are widely available in rural areas of Montana?</h3>
+<p>Top satellite internet providers like Hughesnet and Viasat have a large presence in rural areas of Montana. Both providers deliver consistent speeds to support various online activities, including gaming, work, and streaming.</p>
+<h3>Which internet provider offers bundling options in Montana?</h3>
+<p>Spectrum allows users to bundle TV and phone services with internet. You can combine two or all three services into a single plan to lower your internet bill and enjoy greater convenience.</p>`
+      },
+      {
+        id: 'wow',
+        category: 'Telecom · Product Page',
+        format: 'Commercial Web Copy',
+        title: "What Are WOW! Internet Bundles? Plans, Pricing, and Features Explained",
+        desc: "A buyer-intent commercial page covering WOW! Internet's full bundle lineup — triple play, double play, and TV/internet — with detailed plan comparison tables, feature breakdowns, and persona-based recommendations for families, gamers, and budget users.",
+        skills: ['Commercial Copy', 'Plan Comparison', 'Telecom', 'Buyer Persona Writing', 'Tables', 'CTA Writing'],
+        body: `<h1>What Are WOW! Internet Bundles? Plans, Pricing, and Features Explained</h1>
+<p>WideOpenWest, commonly known as WOW! Internet serves more than 2 million customers across 19 markets in the U.S. Primarily, the Midwest and Southeast regions enjoy its reliable services, including the cost-effective WOW! Internet bundles.</p>
+<p>WOW! lets users bundle <strong>high-speed internet</strong> with <strong>YouTube TV</strong> and <strong>phone services</strong> under a single bill. On top of simplified billing, WOW! Internet deals deliver added value with perks like <strong>no annual contracts</strong> or <strong>data caps</strong>, and <strong>extra savings</strong>.</p>
+<p>Let's break down WOW! Internet bundles to help you pick a deal that works best for you:</p>
+<h2>WOW! Internet Bundle Plans Overview</h2>
+<p>WOW! Internet offers a diverse range of bundles to choose from. From reliable connectivity to crystal-clear calling and YouTube TV, you can opt for two or all three services under a single package.</p>
+<h3>WOW! Triple Play Bundles</h3>
+<p>Stream movies, news, sports, and more on YouTube TV with symmetrical speed internet, and enjoy unlimited local calling with affordable WOW! Triple Play bundles.</p>
+<table>
+<tr><th>Plan</th><th>Starting Price</th><th>Speed</th><th>Includes</th></tr>
+<tr><td><strong>Fiber 100 + YouTube TV + Phone</strong></td><td>$112.98/mo.</td><td>Up to 100 Mbps symmetrical</td><td>100+ YouTube TV channels, Home Phone, No data caps, No annual contracts</td></tr>
+<tr><td><strong>Fiber 1 Gig + YouTube TV + Phone</strong></td><td>$137.98/mo.*</td><td>Up to 1000 Mbps symmetrical</td><td>100+ YouTube TV channels, Home Phone, No annual contracts</td></tr>
+<tr><td><strong>Fiber 3 Gig + YouTube TV + Phone</strong></td><td>$162.98/mo.*</td><td>Up to 3000 Mbps symmetrical</td><td>$200 Visa® Rewards Card, 100+ YouTube TV channels, Home Phone</td></tr>
+</table>
+<h3>WOW! Double Play Bundles (Internet + Phone)</h3>
+<p>Subscribe to WOW! Internet phone bundles to stay in touch with your loved ones over long-distance calling.</p>
+<table>
+<tr><th>Plan</th><th>Starting Price</th><th>Speed</th><th>Perks</th></tr>
+<tr><td><strong>Fiber 1 Gbps + Phone</strong></td><td>$64.99/mo.*</td><td>Up to 1000 Mbps symmetrical</td><td>Unlimited local + 100 min long-distance, No annual contracts</td></tr>
+<tr><td><strong>Fiber 3 Gbps + Phone</strong></td><td>$89.99/mo.*</td><td>Up to 3000 Mbps symmetrical</td><td>Unlimited local + 100 min long-distance, $200 Visa® Rewards Card</td></tr>
+<tr><td><strong>Fiber 5 Gbps + Phone</strong></td><td>$194.99/mo.*</td><td>Up to 5000 Mbps symmetrical</td><td>Unlimited local + 100 min long-distance, $300 Visa® Rewards Card</td></tr>
+</table>
+<h3>WOW! TV and Internet Bundles</h3>
+<p>WOW! offers numerous internet and TV bundles so you can stream your favorite content in HD.</p>
+<table>
+<tr><th>Plan</th><th>Starting Price</th><th>Speed</th><th>Perks</th></tr>
+<tr><td><strong>Fiber 100 + YouTube TV</strong></td><td>$102.99/mo.</td><td>Up to 100 Mbps symmetrical</td><td>100+ YouTube TV channels, No annual contracts</td></tr>
+<tr><td><strong>Fiber 1 Gbps + YouTube TV</strong></td><td>$127.99/mo.*</td><td>Up to 1000 Mbps symmetrical</td><td>100+ YouTube TV channels, No annual contracts</td></tr>
+<tr><td><strong>Fiber 3 Gbps + YouTube TV</strong></td><td>$152.99/mo.*</td><td>Up to 3000 Mbps symmetrical</td><td>100+ YouTube TV channels, $200 Visa® Rewards Card</td></tr>
+</table>
+<p><em>*Plan pricing reflects $5 Price Lock with AutoPay; available only in select markets. Terms apply.</em></p>
+<h2>Internet-Only vs. Bundled Packages Comparison</h2>
+<p>WOW! Internet-only plans focus solely on delivering high-performance internet through <strong>cable</strong> and <strong>fiber</strong> connections. On the other hand, WOW! Internet bundles combine multiple services under a single plan.</p>
+<h3>WOW! Fiber Internet Plans vs. WOW! Internet Bundles</h3>
+<p>WOW! Fiber Internet plan delivers <strong>symmetrical speeds</strong> up to <strong>5 Gbps</strong> in select zips.</p>
+<h3>WOW! Cable Internet Plans vs. WOW! Internet Bundles</h3>
+<p>WOW! Cable Internet Plans are <strong>perfect for small-to-mid-sized households</strong> with moderate usage. However, WOW! Internet bundles are also great for anyone looking for convenience and potential savings.</p>
+<h2>Features Included in WOW! Internet Bundles?</h2>
+<p>There's no doubt that the cost-effectiveness of WOW! Internet deals makes them a lucrative choice. However, affordability is not the only factor; WOW! also delivers several value-rich benefits, including:</p>
+<ul>
+<li><strong>No Data Caps</strong> — Whether you're an entertainment buff or want to enjoy intense gaming sessions with friends, fast speed WOW! Internet bundles offer <strong>uncapped plans</strong> so you can enjoy without limits.</li>
+<li><strong>Visa Reward Cards</strong> — You can win up to <strong>$300 Visa Reward Cards</strong> with select WOW! Internet bundles.</li>
+<li><strong>Extra Savings</strong> — With Internet and TV bundles, you can save up to <strong>$10/mo. on YouTube TV</strong> for one year. Plus, WOW! Internet bundles also offer unlimited DVR space at no extra cost.</li>
+</ul>
+<h2>Who Should Choose WOW! Internet Bundles?</h2>
+<p>WOW! Internet bundles cater to a range of needs and are a strong fit for users who want more value from their internet service provider (ISP) without any complications.</p>
+<ul>
+<li><strong>Families &amp; Multi-Device Households</strong> — The internet, TV, and phone requirements of every family are unique. WOW! Triple Play bundles offer <strong>unlimited data</strong> with <strong>symmetrical speeds</strong>, which are ideal for families with multiple users and devices. Plus, with Home Phone service and <strong>100+ YouTube Live TV channels</strong>, families can stay in touch with their loved ones and enjoy diverse content without buffering.</li>
+<li><strong>Streamers &amp; Casual Gamers</strong> — Bandwidth-intensive activities such as streaming and gaming require top-connectivity. WOW! Double Play bundles are a perfect fit for streamers and gamers who don't want interruptions. With more than 100 YouTube Live TV channels, you can watch content or simultaneously stream and game without lag.</li>
+<li><strong>Budget-Focused Users</strong> — WOW! Internet bundles make it easier and more <strong>affordable</strong> for <strong>budget-focused</strong> users to enjoy different services under a single plan. Based on their requirements, they can bundle internet with TV, phone, or both into a single plan to enjoy different services at cheaper rates.</li>
+</ul>
+<h2>Wrapping Up</h2>
+<p>Whether it's fiber internet, TV, or phone, WOW! offers a one-stop solution for your needs. With WOW! Internet bundles, you can enjoy symmetrical speeds, stream your favorite content on YouTube TV, and stay connected to your loved ones with unlimited local calling. So, connect to WOW! customer service today, and subscribe to a bundle that fits your needs.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>In how many states is WOW! Internet available in?</h3>
+<p>WOW! Internet has wide coverage in the following six states: Alabama, Florida, Georgia, South Carolina, Tennessee, and Michigan.</p>
+<h3>How can I check WOW! Internet availability in my area?</h3>
+<p>You can use the free search tool to find WOW! Internet availability in your area. You can reach out to WOW! customer service to know which plans are available in your ZIP.</p>
+<h3>Are there data caps on WOW! Internet bundles?</h3>
+<p>No, WOW! Internet offers uncapped bundle deals so users can enjoy different online activities without worrying about the overage fee.</p>
+<h3>Does WOW! Internet offer cable TV?</h3>
+<p>No, WOW! does not offer cable TV anymore, but you can check out their bundles to enjoy 100+ YouTube Live TV channels.</p>
+<h3>How can I subscribe to a WOW! Internet bundle?</h3>
+<p>You can subscribe to a WOW! Internet bundle by calling (844) 726-0726.</p>`
+      }
+    ];
+
+    // ─── Render writing cards ───
+    const grid = document.getElementById('writingGrid');
+    samples.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'writing-card';
+      card.innerHTML = `
+        <div class="writing-top">
+          <span class="writing-category">${s.category}</span>
+          <span class="writing-format">${s.format}</span>
+        </div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+        <div class="writing-skills">${s.skills.map(sk => `<span class="writing-skill">${sk}</span>`).join('')}</div>
+        <button class="read-btn" onclick="openModal('${s.id}')">
+          Read Full Article
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>`;
+      grid.appendChild(card);
+    });
+
+    // ─── Modal ───
+    function openModal(id) {
+      const s = samples.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('modalCat').textContent = s.category + ' · ' + s.format;
+      document.getElementById('modalBody').innerHTML = s.body;
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', e => {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ─── Scroll reveals ───
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
